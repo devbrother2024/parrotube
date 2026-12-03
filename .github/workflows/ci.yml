@@ -21,9 +21,9 @@ jobs:
         run: bunx tsc --noEmit
       - name: Check README sync
         run: |
-          CHANGED=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}")
+          CHANGED=$(git diff --name-only "${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}")
           printf '%s\n' "$CHANGED" | bun scripts/check-sync.ts readme
       - name: Check version bump
         run: |
-          CHANGED=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}")
+          CHANGED=$(git diff --name-only "${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}")
           printf '%s\n' "$CHANGED" | bun scripts/check-sync.ts version
