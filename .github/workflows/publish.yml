@@ -17,21 +17,11 @@ jobs:
       - name: Check README sync
         run: |
           CHANGED=$(git diff --name-only HEAD~1 HEAD)
-          CMD_CHANGED=$(echo "$CHANGED" | grep -E '^src/(commands/|index\.ts)' || true)
-          README_CHANGED=$(echo "$CHANGED" | grep '^README.md' || true)
-          if [ -n "$CMD_CHANGED" ] && [ -z "$README_CHANGED" ]; then
-            echo "::warning::Command files changed but README.md was not updated. Please verify README is in sync."
-            echo "Changed command files:"
-            echo "$CMD_CHANGED"
-          fi
+          printf '%s\n' "$CHANGED" | bun scripts/check-sync.ts readme
       - name: Check version bump
         run: |
           CHANGED=$(git diff --name-only HEAD~1 HEAD)
-          SRC_CHANGED=$(echo "$CHANGED" | grep -E '^src/' || true)
-          VER_CHANGED=$(echo "$CHANGED" | grep '^package.json' || true)
-          if [ -n "$SRC_CHANGED" ] && [ -z "$VER_CHANGED" ]; then
-            echo "::warning::Source files changed but package.json version was not updated. Remember to bump the version for npm publish."
-          fi
+          printf '%s\n' "$CHANGED" | bun scripts/check-sync.ts version
 
   publish:
     needs: test
